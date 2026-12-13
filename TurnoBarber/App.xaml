@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TurnoBarber"
+             x:Class="TurnoBarber.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Colores de la app, oscuro con dorado como las barberías -->
+            <Color x:Key="ColorOscuro">#1E1E2E</Color>
+            <Color x:Key="ColorAcento">#D4A017</Color>
+            <Color x:Key="ColorFondo">#F4F4F6</Color>
+            <Color x:Key="ColorError">#C62828</Color>
+            <Color x:Key="ColorTextoSuave">#6B6B7B</Color>
+
+            <!-- Estilos de texto, el tamaño cambia si es teléfono o tableta (responsivo) -->
+            <Style x:Key="Titulo" TargetType="Label">
+                <Setter Property="FontSize" Value="{OnIdiom Phone=24, Tablet=32, Default=26}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource ColorOscuro}" />
+            </Style>
+
+            <Style x:Key="Subtitulo" TargetType="Label">
+                <Setter Property="FontSize" Value="{OnIdiom Phone=18, Tablet=22, Default=18}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource ColorOscuro}" />
+            </Style>
+
+            <Style x:Key="Etiqueta" TargetType="Label">
+                <Setter Property="FontSize" Value="{OnIdiom Phone=14, Tablet=17, Default=14}" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoSuave}" />
+            </Style>
+
+            <Style x:Key="TextoError" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource ColorError}" />
+            </Style>
+
+            <!-- Las tarjetas blancas con las esquinas redondas -->
+            <Style x:Key="Tarjeta" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="Stroke" Value="Transparent" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+                <Setter Property="Padding" Value="{OnIdiom Phone=16, Tablet=24, Default=16}" />
+            </Style>
+
+            <!-- Botones -->
+            <Style x:Key="BotonPrincipal" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorAcento}" />
+                <Setter Property="TextColor" Value="{StaticResource ColorOscuro}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="{OnIdiom Phone=48, Tablet=56, Default=48}" />
+            </Style>
+
+            <Style x:Key="BotonSecundario" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorOscuro}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="{OnIdiom Phone=44, Tablet=52, Default=44}" />
+            </Style>
+
+            <Style x:Key="BotonPeligro" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorError}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="{OnIdiom Phone=44, Tablet=52, Default=44}" />
+            </Style>
+
+            <Style x:Key="BotonTexto" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{StaticResource ColorOscuro}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

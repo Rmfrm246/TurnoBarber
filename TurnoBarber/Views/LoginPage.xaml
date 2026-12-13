@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TurnoBarber.Views.LoginPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource ColorOscuro}">
+
+    <!-- El ScrollView es pa que en teléfonos chiquitos se pueda bajar cuando sale el teclado -->
+    <ScrollView>
+        <!-- MaximumWidthRequest hace que en tableta el formulario no se estire demasiado -->
+        <VerticalStackLayout Padding="28"
+                             Spacing="14"
+                             VerticalOptions="Center"
+                             MaximumWidthRequest="480">
+
+            <Image Source="logo.png"
+                   HeightRequest="{OnIdiom Phone=110, Tablet=160, Default=110}" />
+
+            <Label Text="TurnoBarber"
+                   FontSize="{OnIdiom Phone=30, Tablet=40, Default=30}"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource ColorAcento}"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Reserva tu corte sin hacer fila"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <Border Style="{StaticResource Tarjeta}" Margin="0,10,0,0">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Correo" Style="{StaticResource Etiqueta}" />
+                    <Entry Placeholder="ejemplo@correo.com"
+                           Keyboard="Email"
+                           Text="{Binding ElCorreo}" />
+
+                    <Label Text="Contraseña" Style="{StaticResource Etiqueta}" />
+                    <Entry Placeholder="Tu contraseña"
+                           IsPassword="True"
+                           Text="{Binding LaClave}" />
+
+                    <Label Text="{Binding MensajeDeLio}" Style="{StaticResource TextoError}" />
+
+                    <Button Text="Entrar"
+                            Style="{StaticResource BotonPrincipal}"
+                            Command="{Binding EntrarCommand}" />
+
+                    <Button Text="¿No tienes cuenta? Regístrate"
+                            Style="{StaticResource BotonTexto}"
+                            Command="{Binding IrARegistrarmeCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding TaOcupao}"
+                               IsVisible="{Binding TaOcupao}"
+                               Color="{StaticResource ColorAcento}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TurnoBarber.Views.InicioPage"
+             Title="Inicio"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="16"
+                             MaximumWidthRequest="640">
+
+            <Label Text="{Binding Saludo}" Style="{StaticResource Titulo}" />
+
+            <!-- Tarjeta de la próxima cita, los datos salen de la API -->
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Tu próxima cita" Style="{StaticResource Subtitulo}" />
+                    <Label Text="{Binding LaProximaCita}" FontSize="16" TextColor="{StaticResource ColorOscuro}" />
+                    <Button Text="Reservar cita"
+                            Style="{StaticResource BotonPrincipal}"
+                            Command="{Binding ReservarCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tarjeta del GPS -->
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="¿Qué tan lejos estás?" Style="{StaticResource Subtitulo}" />
+                    <Label Text="{Binding CuantoFalta}" FontSize="16" TextColor="{StaticResource ColorOscuro}" />
+
+                    <!-- Los dos botones uno al lado del otro, cada uno coge la mitad (responsivo) -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="Calcular distancia"
+                                Style="{StaticResource BotonSecundario}"
+                                Command="{Binding CalcularDistanciaCommand}" />
+                        <Button Grid.Column="1"
+                                Text="Abrir mapa"
+                                Style="{StaticResource BotonSecundario}"
+                                Command="{Binding AbrirMapaCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding TaOcupao}"
+                               IsVisible="{Binding TaOcupao}"
+                               Color="{StaticResource ColorAcento}" />
+
+            <Button Text="Cerrar sesión"
+                    Style="{StaticResource BotonPeligro}"
+                    Command="{Binding SalirmeCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

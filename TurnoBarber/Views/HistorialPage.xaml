@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TurnoBarber.ViewModels"
+             x:Class="TurnoBarber.Views.HistorialPage"
+             Title="Historial"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <Grid>
+        <!-- Usamos un solo CollectionView: arriba en el Header va el formulario y abajo la lista
+             Así todo baja junto y no se ponen dos scroll uno dentro del otro -->
+        <CollectionView ItemsSource="{Binding LosCortes}"
+                        SelectionMode="None"
+                        Margin="16,0">
+
+            <CollectionView.Header>
+                <VerticalStackLayout Spacing="12" Padding="0,16,0,12" MaximumWidthRequest="640">
+                    <Label Text="Mi historial de cortes" Style="{StaticResource Titulo}" />
+
+                    <Border Style="{StaticResource Tarjeta}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Barbero" Style="{StaticResource Etiqueta}" />
+                            <Picker Title="¿Quién te peló?"
+                                    ItemsSource="{Binding LosBarberos}"
+                                    ItemDisplayBinding="{Binding Nombre}"
+                                    SelectedItem="{Binding BarberoElegido}" />
+
+                            <Label Text="Servicio" Style="{StaticResource Etiqueta}" />
+                            <Picker Title="¿Qué te hiciste?"
+                                    ItemsSource="{Binding LosServicios}"
+                                    ItemDisplayBinding="{Binding Descripcion}"
+                                    SelectedItem="{Binding ServicioElegido}" />
+
+                            <Label Text="Fecha" Style="{StaticResource Etiqueta}" />
+                            <DatePicker Date="{Binding ElDia}"
+                                        MaximumDate="{Binding Hoy}"
+                                        Format="dd/MM/yyyy" />
+
+                            <Label Text="Nota" Style="{StaticResource Etiqueta}" />
+                            <Entry Placeholder="Ej. el 1 a los lados, el 3 arriba" Text="{Binding Notica}" MaxLength="250" />
+
+                            <!-- Vista previa de la foto que se tiró -->
+                            <Image Source="{Binding RutaDeLaFoto}"
+                                   IsVisible="{Binding TieneFoto}"
+                                   HeightRequest="{OnIdiom Phone=180, Tablet=260, Default=180}"
+                                   Aspect="AspectFill" />
+
+                            <Button Text="Tirar foto del corte"
+                                    Style="{StaticResource BotonSecundario}"
+                                    Command="{Binding TirarFotoCommand}" />
+
+                            <Label Text="{Binding MensajeDeLio}" Style="{StaticResource TextoError}" />
+
+                            <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
+                                <Button Grid.Column="0"
+                                        Text="{Binding TextoDelBoton}"
+                                        Style="{StaticResource BotonPrincipal}"
+                                        Command="{Binding GuardarCommand}" />
+                                <Button Grid.Column="1"
+                                        Text="Limpiar"
+                                        Style="{StaticResource BotonTexto}"
+                                        Command="{Binding LimpiarCommand}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <ActivityIndicator IsRunning="{Binding TaOcupao}"
+                                       IsVisible="{Binding TaOcupao}"
+                                       Color="{StaticResource ColorAcento}" />
+
+                    <Label Text="Cortes guardados" Style="{StaticResource Subtitulo}" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <CollectionView.EmptyView>
+                <Label Text="Todavía no has guardado ningún corte"
+                       Style="{StaticResource Etiqueta}"
+                       HorizontalOptions="Center"
+                       Margin="0,20" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Tarjeta}" MaximumWidthRequest="640">
+                        <VerticalStackLayout Spacing="6">
+                            <Image Source="{Binding RutaFoto}"
+                                   IsVisible="{Binding TieneFoto}"
+                                   HeightRequest="{OnIdiom Phone=160, Tablet=240, Default=160}"
+                                   Aspect="AspectFill" />
+                            <Label Text="{Binding NombreServicio}" Style="{StaticResource Subtitulo}" />
+                            <Label Text="{Binding NombreBarbero, StringFormat='Barbero: {0}'}" TextColor="{StaticResource ColorOscuro}" />
+                            <Label Text="{Binding FechaBonita, StringFormat='Fecha: {0}'}" TextColor="{StaticResource ColorOscuro}" />
+                            <Label Text="{Binding Nota}" Style="{StaticResource Etiqueta}" />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                <Button Grid.Column="0"
+                                        Text="Editar"
+                                        Style="{StaticResource BotonSecundario}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HistorialViewModel}}, Path=EditarCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="1"
+                                        Text="Borrar"
+                                        Style="{StaticResource BotonPeligro}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HistorialViewModel}}, Path=BorrarCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <!-- Espacio al final pa que la última tarjeta no quede pegada abajo -->
+            <CollectionView.Footer>
+                <BoxView HeightRequest="20" Color="Transparent" />
+            </CollectionView.Footer>
+        </CollectionView>
+    </Grid>
+</ContentPage>

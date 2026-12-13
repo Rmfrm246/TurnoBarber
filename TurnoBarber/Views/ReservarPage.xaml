@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TurnoBarber.Views.ReservarPage"
+             Title="{Binding TituloPagina}"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="12"
+                             MaximumWidthRequest="640">
+
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Barbero" Style="{StaticResource Etiqueta}" />
+                    <Picker Title="Elige tu barbero"
+                            ItemsSource="{Binding LosBarberos}"
+                            ItemDisplayBinding="{Binding Nombre}"
+                            SelectedItem="{Binding BarberoElegido}" />
+
+                    <Label Text="Servicio" Style="{StaticResource Etiqueta}" />
+                    <Picker Title="¿Qué te vas a hacer?"
+                            ItemsSource="{Binding LosServicios}"
+                            ItemDisplayBinding="{Binding Descripcion}"
+                            SelectedItem="{Binding ServicioElegido}" />
+
+                    <!-- El día y la hora uno al lado del otro -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Día" Style="{StaticResource Etiqueta}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="Hora" Style="{StaticResource Etiqueta}" />
+                        <DatePicker Grid.Row="1" Grid.Column="0"
+                                    Date="{Binding ElDia}"
+                                    MinimumDate="{Binding Hoy}"
+                                    Format="dd/MM/yyyy" />
+                        <TimePicker Grid.Row="1" Grid.Column="1"
+                                    Time="{Binding LaHora}"
+                                    Format="hh:mm tt" />
+                    </Grid>
+
+                    <Label Text="Nota para el barbero (opcional)" Style="{StaticResource Etiqueta}" />
+                    <Editor Placeholder="Ej. degradado bajito, con raya"
+                            Text="{Binding Notica}"
+                            HeightRequest="100"
+                            MaxLength="200" />
+
+                    <Label Text="{Binding MensajeDeLio}" Style="{StaticResource TextoError}" />
+
+                    <Button Text="{Binding TextoDelBoton}"
+                            Style="{StaticResource BotonPrincipal}"
+                            Command="{Binding GuardarCitaCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding TaOcupao}"
+                               IsVisible="{Binding TaOcupao}"
+                               Color="{StaticResource ColorAcento}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TurnoBarber.ViewModels"
+             x:Class="TurnoBarber.Views.PanelCitasPage"
+             Title="Panel del barbero"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <!-- Arriba el resumen y el switch pa filtrar -->
+        <Border Grid.Row="0" Style="{StaticResource Tarjeta}" BackgroundColor="{StaticResource ColorOscuro}" MaximumWidthRequest="640">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Citas de la barbería"
+                       FontSize="{OnIdiom Phone=20, Tablet=26, Default=20}"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource ColorAcento}" />
+                <Label Text="{Binding ElResumen}" TextColor="White" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Ver solo las pendientes" TextColor="White" VerticalOptions="Center" />
+                    <Switch Grid.Column="1"
+                            IsToggled="{Binding SoloPendientes}"
+                            OnColor="{StaticResource ColorAcento}" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <RefreshView Grid.Row="1"
+                     Command="{Binding CargarCommand}"
+                     IsRefreshing="{Binding TaRefrescando}"
+                     RefreshColor="{StaticResource ColorAcento}">
+
+            <CollectionView ItemsSource="{Binding LasCitas}" SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label Text="No hay citas pa enseñar, jala pa abajo pa actualizar"
+                           Style="{StaticResource Etiqueta}"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,30" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Tarjeta}" MaximumWidthRequest="640">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding ClienteParaMostrar}" Style="{StaticResource Subtitulo}" />
+                                <Label Text="{Binding Servicio, StringFormat='Servicio: {0}'}" TextColor="{StaticResource ColorOscuro}" />
+                                <Label Text="{Binding Barbero, StringFormat='Barbero: {0}'}" TextColor="{StaticResource ColorOscuro}" />
+                                <Label Text="{Binding CuandoEs}" TextColor="{StaticResource ColorOscuro}" />
+                                <Label Text="{Binding Nota, StringFormat='Nota: {0}'}" Style="{StaticResource Etiqueta}" />
+                                <Label Text="{Binding Estado, StringFormat='Estado: {0}'}" TextColor="{StaticResource ColorAcento}" FontAttributes="Bold" />
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                    <!-- El botón de completar se esconde si ya la cita está completada -->
+                                    <Button Grid.Column="0"
+                                            Text="Completar"
+                                            Style="{StaticResource BotonPrincipal}"
+                                            IsVisible="{Binding EstaPendiente}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PanelCitasViewModel}}, Path=CompletarCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Grid.Column="1"
+                                            Text="Cancelar"
+                                            Style="{StaticResource BotonPeligro}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PanelCitasViewModel}}, Path=CancelarCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding TaOcupao}"
+                           IsVisible="{Binding TaOcupao}"
+                           Color="{StaticResource ColorAcento}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+
+        <Button Grid.Row="2"
+                Text="Cerrar sesión"
+                Style="{StaticResource BotonPeligro}"
+                MaximumWidthRequest="640"
+                Command="{Binding SalirmeCommand}" />
+    </Grid>
+</ContentPage>

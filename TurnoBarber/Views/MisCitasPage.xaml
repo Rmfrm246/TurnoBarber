@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TurnoBarber.ViewModels"
+             x:Class="TurnoBarber.Views.MisCitasPage"
+             Title="Mis citas"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <Grid RowDefinitions="*,Auto" Padding="16" RowSpacing="12">
+
+        <!-- El RefreshView es pa jalar la lista pa abajo y que vuelva a hacer el GET -->
+        <RefreshView Grid.Row="0"
+                     Command="{Binding CargarCommand}"
+                     IsRefreshing="{Binding TaRefrescando}"
+                     RefreshColor="{StaticResource ColorAcento}">
+
+            <CollectionView ItemsSource="{Binding MisCitas}"
+                            SelectionMode="None">
+
+                <!-- Lo que sale cuando no hay citas -->
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="30" Spacing="8" VerticalOptions="Center">
+                        <Label Text="No tienes citas todavía"
+                               Style="{StaticResource Subtitulo}"
+                               HorizontalOptions="Center" />
+                        <Label Text="Toca Nueva cita pa reservar o jala pa abajo pa actualizar"
+                               Style="{StaticResource Etiqueta}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Tarjeta}" MaximumWidthRequest="640">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding Servicio}" Style="{StaticResource Subtitulo}" />
+                                <Label Text="{Binding Barbero, StringFormat='Barbero: {0}'}" TextColor="{StaticResource ColorOscuro}" />
+                                <Label Text="{Binding CuandoEs}" TextColor="{StaticResource ColorOscuro}" />
+                                <Label Text="{Binding Nota, StringFormat='Nota: {0}'}" Style="{StaticResource Etiqueta}" />
+                                <Label Text="{Binding Estado, StringFormat='Estado: {0}'}" TextColor="{StaticResource ColorAcento}" FontAttributes="Bold" />
+
+                                <!-- Los botones buscan los comandos en el ViewModel de la página con RelativeSource -->
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                    <Button Grid.Column="0"
+                                            Text="Editar"
+                                            Style="{StaticResource BotonSecundario}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MisCitasViewModel}}, Path=EditarCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Grid.Column="1"
+                                            Text="Cancelar"
+                                            Style="{StaticResource BotonPeligro}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MisCitasViewModel}}, Path=CancelarCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Button Grid.Row="1"
+                Text="Nueva cita"
+                Style="{StaticResource BotonPrincipal}"
+                MaximumWidthRequest="640"
+                Command="{Binding NuevaCitaCommand}" />
+
+        <ActivityIndicator Grid.Row="0"
+                           IsRunning="{Binding TaOcupao}"
+                           IsVisible="{Binding TaOcupao}"
+                           Color="{StaticResource ColorAcento}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

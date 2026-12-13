@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TurnoBarber.ViewModels"
+             x:Class="TurnoBarber.Views.ClientesPage"
+             Title="Clientes"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+
+        <!-- Arriba el total y el buscador -->
+        <VerticalStackLayout Grid.Row="0" Spacing="8" MaximumWidthRequest="640">
+            <Label Text="Mis clientes" Style="{StaticResource Titulo}" />
+            <Label Text="{Binding ElTotal}" Style="{StaticResource Etiqueta}" />
+            <SearchBar Placeholder="Buscar por nombre o correo"
+                       Text="{Binding LoQueBusco}" />
+        </VerticalStackLayout>
+
+        <RefreshView Grid.Row="1"
+                     Command="{Binding CargarCommand}"
+                     IsRefreshing="{Binding TaRefrescando}"
+                     RefreshColor="{StaticResource ColorAcento}">
+
+            <CollectionView ItemsSource="{Binding LosClientes}" SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label Text="Todavía no hay clientes registrados"
+                           Style="{StaticResource Etiqueta}"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,30" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Tarjeta}" MaximumWidthRequest="640">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding Nombre}" Style="{StaticResource Subtitulo}" />
+                                <Label Text="{Binding Correo}" TextColor="{StaticResource ColorOscuro}" />
+                                <Label Text="{Binding TelefonoParaMostrar}" TextColor="{StaticResource ColorOscuro}" />
+                                <Label Text="{Binding ResumenDeCitas}" TextColor="{StaticResource ColorAcento}" FontAttributes="Bold" />
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                    <Button Grid.Column="0"
+                                            Text="WhatsApp"
+                                            Style="{StaticResource BotonSecundario}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=EscribirleCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Grid.Column="1"
+                                            Text="Borrar"
+                                            Style="{StaticResource BotonPeligro}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=BorrarCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

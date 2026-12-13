@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TurnoBarber.Views.RegistroPage"
+             Title="Crear cuenta"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="10"
+                             MaximumWidthRequest="520">
+
+            <Label Text="Regístrate" Style="{StaticResource Titulo}" />
+            <Label Text="Llena tus datos pa poder reservar" Style="{StaticResource Etiqueta}" />
+
+            <Border Style="{StaticResource Tarjeta}" Margin="0,8,0,0">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Nombre completo" Style="{StaticResource Etiqueta}" />
+                    <Entry Placeholder="Ej. Randy Francisco" Text="{Binding ElNombre}" />
+
+                    <Label Text="Correo" Style="{StaticResource Etiqueta}" />
+                    <Entry Placeholder="ejemplo@correo.com" Keyboard="Email" Text="{Binding ElCorreo}" />
+
+                    <Label Text="Teléfono (opcional)" Style="{StaticResource Etiqueta}" />
+                    <Entry Placeholder="8095551234" Keyboard="Telephone" Text="{Binding ElTelefono}" />
+
+                    <Label Text="Contraseña" Style="{StaticResource Etiqueta}" />
+                    <Entry Placeholder="Mínimo 6 caracteres" IsPassword="True" Text="{Binding LaClave}" />
+
+                    <Label Text="Repite la contraseña" Style="{StaticResource Etiqueta}" />
+                    <Entry Placeholder="Escríbela otra vez" IsPassword="True" Text="{Binding RepiteLaClave}" />
+
+                    <Label Text="{Binding MensajeDeLio}" Style="{StaticResource TextoError}" />
+
+                    <Button Text="Crear cuenta"
+                            Style="{StaticResource BotonPrincipal}"
+                            Command="{Binding CrearCuentaCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding TaOcupao}"
+                               IsVisible="{Binding TaOcupao}"
+                               Color="{StaticResource ColorAcento}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
